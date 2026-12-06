@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting…</title>
+<style>
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #0f0f14; color: #eee; }
+  .box { text-align: center; padding: 24px; }
+  a { color: #25f4ee; }
+  code { background: #22222c; padding: 2px 6px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Redirecting…</h1>
+  <p>Handing the authorization code back to the local app.</p>
+  <p id="fallback" hidden>If nothing happens, <a id="link" href="#">click here</a> (the local helper must be running on port 8080).</p>
+</div>
+<script>
+  (function () {
+    var target = "http://localhost:8080/callback" + window.location.search + window.location.hash;
+    var link = document.getElementById("link");
+    link.href = target;
+    document.getElementById("fallback").hidden = false;
+    window.location.replace(target);
+  })();
+</script>
+</body>
+</html>
